@@ -1,0 +1,129 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    margin: 0;
+    background-color: #050008; /* preto com leve violeta */
+
+    /* TEXTURA CYBERPUNK ROXA (linhas digitais) */
+    background-image: 
+        linear-gradient(90deg, rgba(130,0,255,0.05) 1px, transparent 1px),
+        linear-gradient(rgba(130,0,255,0.05) 1px, transparent 1px),
+        radial-gradient(circle, rgba(170,0,255,0.12) 0%, transparent 60%);
+    background-size: 
+        40px 40px,   /* linhas verticais */
+        40px 40px,   /* linhas horizontais */
+        200px 200px; /* manchas neon roxas */
+
+    /* NEON ROXO NAS BORDAS */
+    box-shadow: 
+        inset 0 0 120px #4a0080,
+        inset 0 0 200px #2e0055,
+        0 0 120px #4a0080;
+
+    /* EFEITO HOLOGRÁFICO (distorção flutuante) */
+    animation: holoFloat 6s infinite ease-in-out,
+               holoScan 3s infinite linear;
+}
+
+/* Movimento holográfico suave (ondas de luz) */
+@keyframes holoFloat {
+    0% {
+        background-position: 0 0, 0 0, 0 0;
+    }
+    50% {
+        background-position: 10px 20px, 20px 10px, -30px 10px;
+    }
+    100% {
+        background-position: 0 0, 0 0, 0 0;
+    }
+}
+
+/* "Varredura holográfica" estilo tela futurista */
+@keyframes holoScan {
+    0% {
+        filter: brightness(1) hue-rotate(0deg);
+    }
+    50% {
+        filter: brightness(1.2) hue-rotate(20deg) saturate(1.6);
+    }
+    100% {
+        filter: brightness(1) hue-rotate(0deg);
+    }
+}
+
+
+
+.container-slide{
+    display: flex;
+    justify-content: space-between;
+    width: 50vw;
+    height: 50vh;
+    background-color: black;
+    margin: 20vh auto;
+    border-radius: 10px;
+
+    /* NEON VERMELHO */
+    box-shadow: 
+        0 0 15px #ff0000,
+        0 0 30px #ff0000,
+        0 0 60px #ff0000;
+    border: 5px solid #ff0000;
+}
+
+.container-items {
+    position: absolute;
+    display: flex;
+    width: 50vw;
+    height: 50vh;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.item {
+    width: 50vw;
+    height: 50vh;
+    transition: all 1s;
+}
+.item:first-child{
+    margin-left: -100%;
+}
+
+.item img {
+    width: 50vw;
+    height: 50vh;
+    border-radius: 10px;
+}
+
+/* BOTÕES NEON VERMELHO */
+.action-button{
+    font: bold 30px sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 50px;
+
+    color: #ff1a1a; /* tom vermelho neon */
+    text-shadow: 
+        0 0 5px #ff1a1a,
+        0 0 10px #ff1a1a,
+        0 0 20px #ff1a1a;
+
+    user-select: none;
+    z-index: 1;
+    transition: 0.3s;
+}
+
+.action-button:hover{
+    color: #ffffff;
+    background-color: #ff000022;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 
+        0 0 10px #ff0000,
+        0 0 20px #ff0000,
+        0 0 40px #ff0000;
+    transition: 0.3s;
+}
